@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>金窝 Goldnest — 单色标志（支持 currentColor，用于水印/单色印刷）</title>
+  <polyline points="20,104 128,20 236,104" fill="none" stroke="currentColor" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M128 70 C169 70 187 129 187 157 C187 192 161 210 128 210 C95 210 69 192 69 157 C69 129 87 70 128 70 Z" fill="currentColor"/>
+  <path d="M26 178 Q128 286 230 178" fill="none" stroke="currentColor" stroke-width="19" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>金窝 Goldnest — 小尺寸优化 Favicon（16–32px）</title>
+  <defs>
+    <linearGradient id="gn-egg-sm" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#FFE27A"/>
+      <stop offset="55%" stop-color="#F2B628"/>
+      <stop offset="100%" stop-color="#D48908"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#FFF8EC"/>
+  <polyline points="8,28 32,9 56,28" fill="none" stroke="#2E2A26" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M32 20 C42 20 46.5 34 46.5 41 C46.5 49.5 40 53.5 32 53.5 C24 53.5 17.5 49.5 17.5 41 C17.5 34 22 20 32 20 Z" fill="url(#gn-egg-sm)"/>
+  <path d="M10 43 Q32 67 54 43" fill="none" stroke="#2E2A26" stroke-width="5.2" stroke-linecap="round"/>
+</svg>

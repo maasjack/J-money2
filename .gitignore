@@ -1,0 +1,26 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+*.log
+*.pid
+*.tmp
+
+# Release artifacts (published via GitHub Releases)
+*.fpk
+*.fpk.sha256
+dist/
+
+# Local financial data and generated validation files
+data.csv
+/goldnest/data/appearance.json
+/goldnest/data/metals/
+local-data/
+runtime-orchestration-summary.json
+validation-report.json
+
+# Local verification artifacts
+.verify/
+delivery/
+
+# Local logo exploration drafts
+brand/logo-candidates/

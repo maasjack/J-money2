@@ -1,0 +1,148 @@
+#!/bin/sh
+# 金窝 (Goldnest) - 主控脚本 (POSIX兼容)
+# 支持: start / stop / status
+
+APP_NAME="goldnest"
+
+# 自动探测路径：优先用环境变量，其次从脚本位置推导
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+APP_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
+
+# TRIM_APP_TARGET：环境变量 > 跟随 target 软链接
+if [ -z "${TRIM_APP_TARGET}" ]; then
+    if [ -L "${APP_ROOT}/target" ]; then
+        TRIM_APP_TARGET="$(readlink -f "${APP_ROOT}/target" 2>/dev/null || readlink "${APP_ROOT}/target")"
+    fi
+    [ -z "${TRIM_APP_TARGET}" ] && TRIM_APP_TARGET="${APP_ROOT}/target"
+fi
+
+# TRIM_APP_HOME
+if [ -z "${TRIM_APP_HOME}" ]; then
+    if [ -L "${APP_ROOT}/home" ]; then
+        TRIM_APP_HOME="$(readlink -f "${APP_ROOT}/home" 2>/dev/null || readlink "${APP_ROOT}/home")"
+    fi
+    [ -z "${TRIM_APP_HOME}" ] && TRIM_APP_HOME="${APP_ROOT}/home"
+fi
+
+# TRIM_APP_TEMP
+if [ -z "${TRIM_APP_TEMP}" ]; then
+    if [ -L "${APP_ROOT}/tmp" ]; then
+        TRIM_APP_TEMP="$(readlink -f "${APP_ROOT}/tmp" 2>/dev/null || readlink "${APP_ROOT}/tmp")"
+    fi
+    [ -z "${TRIM_APP_TEMP}" ] && TRIM_APP_TEMP="${APP_ROOT}/tmp"
+fi
+
+# TRIM_SERVICE_PORT：环境变量 > manifest 文件 > 默认值
+if [ -z "${TRIM_SERVICE_PORT}" ]; then
+    TRIM_SERVICE_PORT="9080"
+fi
+
+APP_DIR="${TRIM_APP_TARGET}/server"
+DATA_DIR="${TRIM_APP_HOME}"
+PID_FILE="${TRIM_APP_TEMP}/${APP_NAME}.pid"
+LOG_FILE="${TRIM_APP_TEMP}/${APP_NAME}.log"
+SERVER_SCRIPT="${APP_DIR}/server.py"
+
+# 确保数据目录存在
+mkdir -p "${DATA_DIR}" 2>/dev/null
+
+# 查找 python3
+PYTHON=""
+if command -v python3 >/dev/null 2>&1; then
+    PYTHON="python3"
+elif command -v python >/dev/null 2>&1; then
+    PYTHON="python"
+fi
+
+# 日志函数
+log() {
+    echo "[$(date '+%Y-%m-%d %H:%M:%S')] $1" >> "${LOG_FILE}"
+}
+
+case "$1" in
+    start)
+        # 检查是否已在运行
+        if [ -f "${PID_FILE}" ]; then
+            PID=$(cat "${PID_FILE}")
+            if kill -0 ${PID} 2>/dev/null; then
+                echo "应用已在运行中"
+                exit 0
+            fi
+            rm -f "${PID_FILE}"
+        fi
+
+        # 检查 Python
+        if [ -z "${PYTHON}" ]; then
+            msg="错误: 未找到 Python3，请执行 apt install python3"
+            echo "${msg}" >&2
+            log "${msg}"
+            exit 1
+        fi
+
+        log "Python: ${PYTHON}"
+        log "Server: ${SERVER_SCRIPT}"
+        log "Port: ${TRIM_SERVICE_PORT}"
+        log "Data dir: ${DATA_DIR}"
+        log "Target: ${TRIM_APP_TARGET}"
+
+        # 启动服务
+        nohup ${PYTHON} "${SERVER_SCRIPT}" \
+            --port "${TRIM_SERVICE_PORT}" \
+            --data-dir "${DATA_DIR}" \
+            >> "${LOG_FILE}" 2>&1 &
+
+        PID=$!
+        echo ${PID} > "${PID_FILE}"
+        log "启动进程 PID: ${PID}"
+
+        sleep 2
+
+        if kill -0 ${PID} 2>/dev/null; then
+            echo "应用已启动成功，端口: ${TRIM_SERVICE_PORT}"
+            log "应用启动成功"
+            exit 0
+        else
+            echo "应用启动失败" >&2
+            log "启动失败，进程已退出"
+            if [ -f "${LOG_FILE}" ]; then
+                tail -20 "${LOG_FILE}" >&2
+            fi
+            rm -f "${PID_FILE}"
+            exit 1
+        fi
+        ;;
+
+    stop)
+        if [ -f "${PID_FILE}" ]; then
+            PID=$(cat "${PID_FILE}")
+            if kill -0 ${PID} 2>/dev/null; then
+                kill ${PID}
+                sleep 1
+                if kill -0 ${PID} 2>/dev/null; then
+                    kill -9 ${PID}
+                fi
+                log "应用已停止 (PID: ${PID})"
+                echo "应用已停止"
+            fi
+            rm -f "${PID_FILE}"
+        fi
+        exit 0
+        ;;
+
+    status)
+        if [ -f "${PID_FILE}" ]; then
+            PID=$(cat "${PID_FILE}")
+            if kill -0 ${PID} 2>/dev/null; then
+                echo "运行中 (PID: ${PID})"
+                exit 0
+            fi
+        fi
+        echo "未运行"
+        exit 1
+        ;;
+
+    *)
+        echo "用法: $0 {start|stop|status}"
+        exit 1
+        ;;
+esac

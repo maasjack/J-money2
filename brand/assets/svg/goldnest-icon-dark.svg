@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>金窝 Goldnest — 应用图标（深色版）</title>
+  <defs>
+    <linearGradient id="gn-egg-dark" x1="0.22" y1="0.04" x2="0.82" y2="0.98">
+      <stop offset="0%" stop-color="#FFE68C"/>
+      <stop offset="52%" stop-color="#F4BC32"/>
+      <stop offset="100%" stop-color="#D68C0A"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="#231F1B"/>
+  <polyline points="32,112 128,38 224,112" fill="none" stroke="#F6EFE3" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M128 82 C165 82 182 136 182 162 C182 194 158 210 128 210 C98 210 74 194 74 162 C74 136 91 82 128 82 Z" fill="url(#gn-egg-dark)"/>
+  <ellipse cx="108" cy="123" rx="9" ry="15" fill="#FFFFFF" opacity="0.52" transform="rotate(20 108 123)"/>
+  <path d="M38 170 Q128 266 218 170" fill="none" stroke="#F6EFE3" stroke-width="17" stroke-linecap="round"/>
+  <path d="M64 190 Q128 242 192 190" fill="none" stroke="#E09B12" stroke-width="8" stroke-linecap="round"/>
+</svg>

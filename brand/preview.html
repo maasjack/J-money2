@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>金窝 Goldnest — 品牌规范与素材预览</title>
+<style>
+  :root {
+    --bg: #f6f3ee;
+    --card: #ffffff;
+    --ink: #2e2a26;
+    --muted: #6f665c;
+    --line: #e6dfd4;
+    --gold: #f2b628;
+    --dark-bg: #1d1a17;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 36px 24px 64px;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  .wrap { max-width: 1100px; margin: 0 auto; }
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 28px;
+  }
+  header img { height: 72px; width: auto; display: block; }
+  .tagline { font-size: 14px; color: var(--muted); }
+  h2 { font-size: 18px; margin: 32px 0 14px; display: flex; align-items: center; gap: 8px; }
+  h2 small { font-size: 12px; font-weight: 500; color: var(--muted); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 20px;
+  }
+  .card.dark { background: var(--dark-bg); color: #f6efe3; border-color: #342e28; }
+  .card h3 { font-size: 15px; margin: 0 0 4px; }
+  .card p { font-size: 12.5px; color: var(--muted); margin: 0 0 16px; }
+  .card.dark p { color: #b5aa9c; }
+  .row { display: flex; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+  .compare { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+  .compare figure { margin: 0; text-align: center; }
+  .compare figcaption { font-size: 12px; color: var(--muted); margin-top: 8px; }
+  .checker {
+    background-image: linear-gradient(45deg, #eee 25%, transparent 25%),
+      linear-gradient(-45deg, #eee 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, #eee 75%),
+      linear-gradient(-45deg, transparent 75%, #eee 75%);
+    background-size: 16px 16px;
+    background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+    border-radius: 12px;
+    padding: 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+  .swatch {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform .12s ease;
+  }
+  .swatch:hover { transform: translateY(-2px); }
+  .swatch-color { height: 56px; border-bottom: 1px solid rgba(0,0,0,.06); }
+  .swatch-info { padding: 8px 10px; font-size: 12px; }
+  .swatch-info b { display: block; font-size: 13px; }
+  .swatch-info code { color: var(--muted); font-family: ui-monospace, SFMono-Regular, monospace; }
+  .toast {
+    position: fixed; right: 20px; bottom: 20px; background: var(--ink); color: #fff8ec;
+    padding: 10px 14px; border-radius: 10px; font-size: 13px; opacity: 0; pointer-events: none;
+    transition: opacity .2s ease;
+  }
+  .toast.show { opacity: 1; }
+  .mono-demo { display: flex; gap: 20px; align-items: center; }
+  .mono-demo svg { width: 64px; height: 64px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="assets/svg/goldnest-lockup-light.svg" alt="金窝 Goldnest">
+    <div class="tagline">
+      <strong>金窝 · Goldnest</strong> 品牌规范与交付素材预览<br>
+      规范文档见 <code>brand/BRAND_GUIDELINES.md</code>
+    </div>
+  </header>
+
+  <h2>1. 放大前后对比 <small>主体占比从 ~63% 提升至 ~82%</small></h2>
+  <div class="card">
+    <div class="compare">
+      <figure>
+        <img src="logo-candidates/jinwo-b.svg" width="128" height="128" alt="初版">
+        <figcaption>初版（留白约 18%）</figcaption>
+      </figure>
+      <div style="font-size:22px;color:#b5aa9c">→</div>
+      <figure>
+        <img src="assets/svg/goldnest-icon-light.svg" width="128" height="128" alt="定稿浅色">
+        <figcaption>定稿 · 浅色主版（留白约 9–11%）</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/svg/goldnest-icon-dark.svg" width="128" height="128" alt="定稿深色">
+        <figcaption>定稿 · 深色版</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/svg/goldnest-icon-fullbleed-light.svg" width="128" height="128" alt="全出血方形" style="border-radius:0;border:1px solid #e6dfd4">
+        <figcaption>全出血方图（自动裁圆角平台）</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <h2>2. 多尺寸清晰度检验 <small>128 / 64 / 48 / 32 / 16 px（32px 以下启用简化 Favicon）</small></h2>
+  <div class="grid">
+    <div class="card">
+      <h3>浅色背景</h3>
+      <p>桌面图标（64/256）与浏览器标签（16/32）</p>
+      <div class="row">
+        <img src="assets/svg/goldnest-icon-light.svg" width="128" height="128" title="128px">
+        <img src="assets/png/goldnest-icon-light-64.png" width="64" height="64" title="64px">
+        <img src="assets/svg/goldnest-icon-light.svg" width="48" height="48" title="48px">
+        <img src="assets/png/goldnest-icon-light-32.png" width="32" height="32" title="32px (favicon)">
+        <img src="assets/png/goldnest-icon-light-16.png" width="16" height="16" title="16px (favicon)">
+      </div>
+    </div>
+    <div class="card dark">
+      <h3>深色背景</h3>
+      <p>深色壁纸 / 暗黑模式顶栏表现</p>
+      <div class="row">
+        <img src="assets/svg/goldnest-icon-light.svg" width="88" height="88" title="浅色主图标在深色壁纸">
+        <img src="assets/svg/goldnest-icon-dark.svg" width="88" height="88" title="深色图标">
+        <img src="assets/svg/goldnest-mark-dark.svg" width="72" height="72" title="无底图形标（深色）">
+        <img src="assets/png/goldnest-icon-light-32.png" width="32" height="32" title="32px">
+        <img src="assets/png/goldnest-icon-light-16.png" width="16" height="16" title="16px">
+      </div>
+    </div>
+  </div>
+
+  <h2>3. 横版图文标志与无底/单色变体</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>横版标志（浅色）</h3>
+      <p>README、官网首屏、浅色引导页</p>
+      <img src="assets/svg/goldnest-lockup-light.svg" style="max-width:100%;height:110px">
+    </div>
+    <div class="card dark">
+      <h3>横版标志（深色）</h3>
+      <p>暗色模式 README、深色登录/欢迎页</p>
+      <img src="assets/svg/goldnest-lockup-dark.svg" style="max-width:100%;height:110px">
+    </div>
+    <div class="card">
+      <h3>无底色图形标（透明）</h3>
+      <p>嵌入导航栏或任意纯色表面</p>
+      <div class="checker">
+        <img src="assets/svg/goldnest-mark.svg" width="80" height="80">
+        <img src="assets/svg/goldnest-mark.svg" width="40" height="40">
+      </div>
+    </div>
+    <div class="card">
+      <h3>单色标志（currentColor）</h3>
+      <p>水印、单色印刷、状态栏</p>
+      <div class="mono-demo">
+        <img src="assets/svg/goldnest-mark-mono.svg" width="68" height="68" style="opacity:.9">
+        <img src="assets/svg/goldnest-mark-mono.svg" width="44" height="44" style="opacity:.45">
+      </div>
+    </div>
+  </div>
+
+  <h2>4. 品牌色板 <small>点击色卡复制 HEX</small></h2>
+  <div class="swatches" id="swatches"></div>
+</div>
+<div class="toast" id="toast">已复制</div>
+<script>
+const colors = [
+  ["晨曦金（渐变起点）", "#FFE27A"],
+  ["琥珀金（品牌主金）", "#F2B628"],
+  ["熔金黄（渐变终点）", "#D48908"],
+  ["暖棕金（浅色内弧）", "#C98A12"],
+  ["暖炭黑（浅色线条）", "#2E2A26"],
+  ["暖米纸（浅色底面）", "#FFF8EC"],
+  ["墨炭棕（深色底面）", "#231F1B"],
+  ["羊皮米（深色线条）", "#F6EFE3"],
+  ["古铜金（浅色副标）", "#9E7324"],
+  ["浅暖金（深色副标）", "#E6B244"],
+];
+const box = document.getElementById("swatches");
+const toast = document.getElementById("toast");
+let timer;
+for (const [name, hex] of colors) {
+  const el = document.createElement("div");
+  el.className = "swatch";
+  el.innerHTML = `<div class="swatch-color" style="background:${hex}"></div><div class="swatch-info"><b>${name}</b><code>${hex}</code></div>`;
+  el.onclick = () => {
+    navigator.clipboard?.writeText(hex);
+    toast.textContent = `已复制 ${hex}`;
+    toast.classList.add("show");
+    clearTimeout(timer);
+    timer = setTimeout(() => toast.classList.remove("show"), 1400);
+  };
+  box.appendChild(el);
+}
+</script>
+</body>
+</html>

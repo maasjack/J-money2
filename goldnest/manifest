@@ -1,0 +1,13 @@
+appname               = goldnest
+version               = 4.1.1
+display_name          = 金窝
+desc                  = 金窝 Goldnest — 面向个人与家庭的自托管家庭账本、贵金属实物估值与设备台账工具。
+platform              = arm
+source                = thirdparty
+maintainer            = GoldnestTeam
+distributor           = GoldnestTeam
+desktop_uidir         = ui
+desktop_applaunchname = goldnest.Application
+ctl_stop              = true
+service_port          = 9080
+checksum              = 7e4f5162d4b3832b10230aafe3a9290d

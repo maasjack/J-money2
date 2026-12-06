@@ -1,0 +1,7 @@
+{
+  "network": true,
+  "filesystem": {
+    "read": ["@apphome", "@appdata", "@apptemp"],
+    "write": ["@apphome", "@appdata", "@apptemp"]
+  }
+}
